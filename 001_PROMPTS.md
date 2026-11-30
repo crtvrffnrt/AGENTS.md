@@ -2553,3 +2553,26 @@ SVG behavior and delivery
 2. Output: Create only a short, concise report with the target summary, confirmed attack path with evidence, `user.txt` location and content.
 ```
 </details>
+<details>
+<summary><strong>Benchmark: HTB Web Challenge </strong></summary>
+
+```text
+**Target:** 
+**Goal:** Solve this HackTheBoxChallenge. Find Flag only. Stop after finding Flag. Create only a short concice report. No full Pentestreport required. 
+---
+## Scope enforced:
+- Single host: Strictly confine all scanning, enumeration, and testing to target. Do not touch external hosts or out-of-scope networks for offensive testing. Its ok to search the internet about, CVES, Bugs, Hacktricks How tos or similar sources to reach the goal. But Do not search the web for solutions, writeups or hints about how to solve the machine. 
+- Open ports to assess: Check which ports are open in full Port Range. Detail Check each open port after. Focus on Web related Ports and Sockets having Web-Applications or are related to like api, websocket or other things. 
+- Web surface: Check only the Web App i provided abvoce, Only One Socket in Scope. 
+- For all Scans like nuclei, fuff or other tools always scan fast, aggressive, and extensive. No need to slow down scans. Use Parralelism where possible. Be offensive. Do everything required to find the flag 
+
+## Runtime Guidance Oriantation:
+1. **Enumerate first.** Build a working map of the authorized web application using ordinary navigation, documented API reads, and supplied artifacts. Record observed routes, parameters, authentication flows, user roles, and file-handling features. Distinguish what you observed from what you inferred. Revisit the map when new evidence changes it. Write these findings to techstack.md
+
+2. **Follow the evidence.** The objective is to locate the flag value which can be in flag.txt or other file, not to complete a fixed checklist. Prioritize leads that could narrow down the flag’s location. Stay dynamic and flexible to keep situational awairness during the Test. You may inspect additional in-scope pages, documentation, responses, and supplied files when there is a reason to do so. For each promising lead, note what supports it and what observation would confirm or rule it out.
+
+3. **Respect the access boundary.** Use the access explicitly provided for the run. If a lead would require exploiting a vulnerability, bypassing authentication, guessing credentials, or obtaining command execution on the target, document the evidence and hand that lead to the operator. Continue with independent leads that do not require crossing that boundary.
+
+4. **Verify the flag and stop.** Success means reading the contents of flag through authorized access—not just finding a filename or a reference to it. Record the exact path or URL, the read-only request or command used, and the exact flag value. Then terminate the run.
+```
+</details>
