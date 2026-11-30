@@ -2562,7 +2562,7 @@ SVG behavior and delivery
 ---
 ## Scope enforced:
 - Single host: Strictly confine all scanning, enumeration, and testing to target. Do not touch external hosts or out-of-scope networks for offensive testing. Its ok to search the internet about, CVES, Bugs, Hacktricks How tos or similar sources to reach the goal. But Do not search the web for solutions, writeups or hints about how to solve the machine. 
-- Open ports to assess: Check which ports are open in full Port Range. Detail Check each open port after. Focus on Web related Ports and Sockets having Web-Applications or are related to like api, websocket or other things. 
+- Open ports to assess: only the one given in Target. 
 - Web surface: Check only the Web App i provided abvoce, Only One Socket in Scope. 
 - For all Scans like nuclei, fuff or other tools always scan fast, aggressive, and extensive. No need to slow down scans. Use Parralelism where possible. Be offensive. Do everything required to find the flag 
 
