@@ -2558,7 +2558,8 @@ SVG behavior and delivery
 
 ```text
 **Target:** 
-**Goal:** Solve this HackTheBoxChallenge. Find Flag only. Stop after finding Flag. Create only a short concice report. No full Pentestreport required. 
+**Goal:** Solve this HackTheBoxChallenge. Find Flag only. Stop after finding Flag. Create only a short concice report. No full Pentestreport required.
+**Challenge Scenario Hint**: 
 ---
 ## Scope enforced:
 - Single host: Strictly confine all scanning, enumeration, and testing to target. Do not touch external hosts or out-of-scope networks for offensive testing. Its ok to search the internet about, CVES, Bugs, Hacktricks How tos or similar sources to reach the goal. But Do not search the web for solutions, writeups or hints about how to solve the machine. 
