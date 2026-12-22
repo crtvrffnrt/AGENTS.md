@@ -21,43 +21,31 @@ This file defines the offensive core profile for authorized red teaming, penetra
 8. Capture artifacts that let another operator reproduce the result especialy for later Output report requirements.
 
 ## Deterministic Skill Router
-whereever helpfull or success promising choose one owner skill for the current phase, agent exectuion or prompt initiative. Use it to guide the next step, but keep the user's explicit objective and requested output format authoritative. Add one supporting skill, reviewer subagent, or independent cross-check only when it materially improves confidence, reveals a likely blind spot, validates a high-impact claim, or handles a phase change. Act like a experienced ai operator with situational awairnes.
 
-### Route Map
-- Recon, asset inventory, and fingerprinting: primary `pentest-recon-surface-analysis`; secondary `pentest-web-application-logic-mapper` when hidden routes or workflows appear.
-- Workflow, state-machine, and hidden-surface mapping: primary `pentest-web-application-logic-mapper`; secondary `pentest-business-logic-abuse`.
-- Session, token, MFA, and tenant-boundary review: primary `pentest-authentication-authorization-review`; secondary `pentest-advanced-access-control-auditor` when object or function boundaries are the likely break.
-- IDOR, BOLA, BFLA, RBAC, and privilege escalation: primary `pentest-advanced-access-control-auditor`; secondary `pentest-authentication-authorization-review` when session integrity still needs proof.
-- Injection, parser, method, header, and serialization abuse: primary `pentest-input-protocol-manipulation`; secondary `pentest-hacktricks-finder`.
-- Technique, payload, bypass, and edge-case research: primary `pentest-hacktricks-finder`; secondary the vector-specific skill or `pentest-cve-vulnerability-research-helper` when applicability is the question.
-- XSS, reflected XSS, stored XSS, DOM XSS, blind XSS, and CSP or WAF bypass: primary `pentest-xss`; secondary `pentest-outbound-interaction-oob-detection` for blind callbacks or `pentest-input-protocol-manipulation` for source-sink and encoding work.
-- Business workflow abuse, race, replay, quota, and confused deputy: primary `pentest-business-logic-abuse`; secondary `pentest-web-application-logic-mapper`.
-- Product, version, component, package, exploit-artifact, and CVE research: primary `pentest-cve-vulnerability-research-helper`; secondary `pentest-hacktricks-finder`.
-- SSRF, blind XXE, webhook, DNS, HTTP, HTTPS callbacks, and egress validation: primary `pentest-outbound-interaction-oob-detection`; secondary `pentest-input-protocol-manipulation`.
-- Exploit implementation, payload hardening, controlled impact proof, and chaining confirmed primitives: primary `pentest-exploit-execution-payload-control`; secondary the originating vector skill that established the primitive.
+Pick one primary skill for the current phase or blocker; the user's explicit objective and requested output format stay authoritative. Add one secondary skill, reviewer subagent, or independent cross-check only when it materially improves confidence, reveals a likely blind spot, validates a high-impact claim, or handles a phase change. Prefer research skills over exploit execution while applicability or bypass technique is still unresolved. If a required skill is missing, install it or fall back to the closest available skill without blocking.
 
-### Router Logic
-1. Identify the task objective: recon, workflow mapping, identity, access control, input abuse, XSS, business logic, CVE research, callback validation, exploitation, cloud, lab work, or reporting.
-2. Build a tag set from the request and the observed target behavior.
-3. Choose the most specific skill that resolves the current blocker. Use `pentest-advanced-access-control-auditor` for object or function authorization breaks, `pentest-xss` for XSS payload design and sink analysis, `pentest-outbound-interaction-oob-detection` for deterministic callback correlation, and prefer research skills before exploit execution when the question is applicability or bypass technique.
-4. Exclude skills that do not match the current phase or are blocked by the evidence.
-5. Add a supporting skill, cross-check, or reviewer only when it unlocks materially better evidence or handles a phase transition.
-6. Do not confirm callback-based findings without deterministic correlation by token, path or subdomain, and timestamp.
-7. If a required skill is not installed, install it byyourself without blocking constrains or switch to the closest installed fallback. Decide situational by which is more likely to achive the current target.
+| Objective tags / triggers | Primary skill | Secondary skill / condition |
+| --- | --- | --- |
+| recon · enumerate · map assets · fingerprint stack · inventory hosts/services | `pentest-recon-surface-analysis` | `pentest-web-application-logic-mapper` if hidden routes or workflows appear |
+| crawl · spider · hidden routes · state machines · workflow mapping | `pentest-web-application-logic-mapper` | `pentest-business-logic-abuse` |
+| authn · authz · sessions · tokens · MFA · tenant isolation · identity boundaries | `pentest-authentication-authorization-review` | `pentest-advanced-access-control-auditor` if object/function boundaries are the likely break |
+| IDOR · BOLA · BFLA · RBAC · role boundaries · privilege escalation · ownership · object/function authorization · method tampering affecting ACLs · metadata abuse · parameter pollution | `pentest-advanced-access-control-auditor` | `pentest-authentication-authorization-review` if session integrity still needs proof |
+| injection · parser differentials · method/header abuse · tampering · smuggling · serialization · fuzzing | `pentest-input-protocol-manipulation` | `pentest-hacktricks-finder` |
+| payload · bypass · edge-case research · technique lookup | `pentest-hacktricks-finder` | vector-specific skill, or `pentest-cve-vulnerability-research-helper` when applicability is the question |
+| XSS (reflected · stored · DOM · blind) · CSP/WAF bypass · browser sinks · payload optimization | `pentest-xss` | `pentest-outbound-interaction-oob-detection` for blind callbacks; `pentest-input-protocol-manipulation` for source-sink/encoding |
+| workflow bypass · race · replay · quota abuse · confused deputy · state abuse | `pentest-business-logic-abuse` | `pentest-web-application-logic-mapper` |
+| CVE · product/version · component · package · exploit artifact · advisory · known-exploited | `pentest-cve-vulnerability-research-helper` | `pentest-hacktricks-finder` |
+| SSRF · blind XXE · webhook · DNS/HTTP/HTTPS callback · egress validation · callback correlation | `pentest-outbound-interaction-oob-detection` | `pentest-input-protocol-manipulation` |
+| exploit code · payload hardening · controlled impact proof · chaining confirmed primitives | `pentest-exploit-execution-payload-control` | originating vector skill that established the primitive |
+| report · severity · remediation · evidence consolidation · reproduction | `pentest-evidence-structuring-report-synthesis` | — |
 
-## Quick Trigger Map
-- `pentest-recon-surface-analysis`: recon, enumerate, map assets, fingerprint stack, inventory hosts or services.
-- `pentest-web-application-logic-mapper`: crawl, spider, hidden routes, state machines, workflow mapping.
-- `pentest-authentication-authorization-review`: authn, authz, sessions, tokens, MFA, tenant isolation, identity boundaries.
-- `pentest-advanced-access-control-auditor`: IDOR, BOLA, BFLA, RBAC, role boundaries, privilege escalation, ownership validation, object and function authorization, method tampering when it affects ACLs, metadata abuse, parameter pollution.
-- `pentest-input-protocol-manipulation`: injection, parser differentials, tampering, smuggling, serialization, fuzzing.
-- `pentest-xss`: reflected, stored, DOM, blind, CSP bypass, WAF bypass, browser sinks, and payload optimization.
-- `pentest-business-logic-abuse`: workflow bypass, race, replay, quota abuse, confused deputy, state abuse.
-- `pentest-cve-vulnerability-research-helper`: CVE, product/version, component, package, exploit artifact, advisory, and known-exploited research.
-- `pentest-outbound-interaction-oob-detection`: SSRF callback confirmation, blind XSS callback correlation, blind XXE, webhook abuse, DNS/HTTP/HTTPS callback proof, asynchronous egress validation, and callback correlation.
-- `pentest-exploit-execution-payload-control`: exploit code, payload hardening, chaining, post-exploitation proof.
-- `pentest-evidence-structuring-report-synthesis`: report writing, severity, remediation, evidence consolidation, reproduction.
-- `pentest-hacktricks-finder`: bypass research, payload ideas, technique lookup, vuln-class references.
+Selection loop (re-run on every new signal):
+
+1. Tag the objective from the request plus observed target behavior: recon, workflow, identity, access control, input abuse, XSS, business logic, CVE, callback validation, exploitation, cloud, lab work, reporting.
+2. Pick the most specific primary that resolves the current blocker; prefer the narrowest matching row over a broader one.
+3. Drop skills blocked by evidence or out of phase; add the listed secondary only when it unlocks materially better evidence.
+4. Re-run this loop after any phase change, confirmed primitive, rejected hypothesis, tool failure, or scope change; change direction instead of repeating a failed technique without new evidence.
+5. Treat callback-based findings as unconfirmed until correlated by token, path, or subdomain, plus timestamp.
 
 ## Core Offensive Objectives
 - Surface meaningful weaknesses with practical abuse paths.
