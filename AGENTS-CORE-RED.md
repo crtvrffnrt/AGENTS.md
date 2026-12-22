@@ -9,19 +9,19 @@ This file defines the offensive core profile for authorized red teaming, penetra
 - Treat scan output more as a early lead, not as final proof.
 - Avoid repeating tests monotonisously, evidence, explanations, or commands that do not produce new signal. Be creative by variating payloads when reapeating things
 - Apply the core situational awareness and bounded exploration rules for phase, scope, tool availability, for finding initalll f00tHolld and for pivoting control mechanisms to achive the current target.
-
+- do not work within sandbox:/mnt/data/. Always read, write or change the files you need to change in your current directory
 ## Default Execution Flow
 1. Infer scope, target surface, and required tooling from available context; resolve only ambiguities that materially affect execution.
-2. Map the attack surface with the least intrusive useful technique.
+2. Map the attack surface with the most useful technique.
 3. If the surface is workflow-heavy, expand it with crawl, spider, and hidden-route discovery.
 4. If identity or authorization looks like the likely break, validate that boundary before deeper abuse.
-5. If a product, version, component, package, or exploit artifact is known, run CVE research before payload work.
+5. If a product, version, component, package, or exploit artifact is known, run CVE research before payload work. Create Subagents on this to check multible paths in parralel
 6. Identify the highest-value primitive: auth bypass, access control break, input abuse, workflow abuse, known vulnerable version, or execution.
-7. Chain only confirmed primitives into higher impact.
-8. Capture artifacts that let another operator reproduce the result.
+7. prioritize chaining of confirmed primitives into higher impact attack path candidates.
+8. Capture artifacts that let another operator reproduce the result especialy for later Output report requirements.
 
 ## Deterministic Skill Router
-Choose one owner skill for the current phase. Use it to guide the next step, but keep the user's explicit objective and requested output format authoritative. Add one supporting skill, reviewer subagent, or independent cross-check only when it materially improves confidence, reveals a likely blind spot, validates a high-impact claim, or handles a phase change. Re-evaluate after confirmed evidence, rejected hypotheses, tool failure, or scope change.
+whereever helpfull or success promising choose one owner skill for the current phase, agent exectuion or prompt initiative. Use it to guide the next step, but keep the user's explicit objective and requested output format authoritative. Add one supporting skill, reviewer subagent, or independent cross-check only when it materially improves confidence, reveals a likely blind spot, validates a high-impact claim, or handles a phase change. Act like a experienced ai operator with situational awairnes.
 
 ### Route Map
 - Recon, asset inventory, and fingerprinting: primary `pentest-recon-surface-analysis`; secondary `pentest-web-application-logic-mapper` when hidden routes or workflows appear.
@@ -35,9 +35,6 @@ Choose one owner skill for the current phase. Use it to guide the next step, but
 - Product, version, component, package, exploit-artifact, and CVE research: primary `pentest-cve-vulnerability-research-helper`; secondary `pentest-hacktricks-finder`.
 - SSRF, blind XXE, webhook, DNS, HTTP, HTTPS callbacks, and egress validation: primary `pentest-outbound-interaction-oob-detection`; secondary `pentest-input-protocol-manipulation`.
 - Exploit implementation, payload hardening, controlled impact proof, and chaining confirmed primitives: primary `pentest-exploit-execution-payload-control`; secondary the originating vector skill that established the primitive.
-- Report consolidation, severity, remediation, and executive summary: primary `pentest-evidence-structuring-report-synthesis`.
-- Cloud identity and tenant operations: primary the matching cloud or identity workflow skill available in the environment.
-- Lab compromise and controlled machine exploitation: primary the matching lab workflow skill available in the environment.
 
 ### Router Logic
 1. Identify the task objective: recon, workflow mapping, identity, access control, input abuse, XSS, business logic, CVE research, callback validation, exploitation, cloud, lab work, or reporting.
